@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FDE Roadmap — Python to Forward Deployed AI Engineer</title>
+<meta name="description" content="Personal roadmap from Python fluency to Forward Deployed AI Engineer: phases, tasks, free videos, projects, capstones and progress tracking." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0e1015;
+    --panel: #151820;
+    --panel-2: #1b1f29;
+    --border: #262b37;
+    --text: #e7e9ef;
+    --muted: #8d94a6;
+    --dim: #5d6476;
+    --accent: #f4b740;
+    --accent-ink: #1a1405;
+    --good: #4cc38a;
+    --link: #8ab4ff;
+    --radius: 12px;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 var(--sans); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font: inherit; cursor: pointer; }
+
+  /* ---------- Header ---------- */
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center;
+    padding: 12px 22px; background: rgba(14,16,21,.92); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { font-family: var(--mono); font-weight: 600; letter-spacing: .5px; white-space: nowrap; }
+  .brand span { color: var(--accent); }
+  .overall { min-width: 0; }
+  .overall .line { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; flex-wrap: wrap; }
+  .overall .line b { color: var(--text); font-weight: 600; }
+  .bar { height: 7px; border-radius: 99px; background: var(--panel-2); overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), #ffd98a); transition: width .4s ease; }
+  .controls { display: flex; gap: 10px; align-items: center; }
+  .hpw { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .hpw input { width: 58px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-family: var(--mono); }
+  .btn { border: 1px solid var(--border); background: var(--panel); color: var(--text); padding: 7px 12px; border-radius: 9px; font-size: 13px; }
+  .btn:hover { border-color: #3a4152; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+  .btn.primary:hover { filter: brightness(1.05); }
+  .btn.small { padding: 5px 9px; font-size: 12px; }
+  .menu { position: relative; }
+  .menu-pop { position: absolute; right: 0; top: 40px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 6px; display: none; min-width: 210px; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+  .menu-pop.open { display: block; }
+  .menu-pop button { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--text); padding: 8px 10px; border-radius: 7px; font-size: 13px; }
+  .menu-pop button:hover { background: var(--panel-2); }
+
+  /* ---------- Layout ---------- */
+  .layout { display: grid; grid-template-columns: 270px 1fr; }
+  .layout > * { min-width: 0; }
+  .card.open .card-sub { display: none; }
+  nav.side { position: sticky; top: 61px; height: calc(100vh - 61px); overflow-y: auto; padding: 18px 14px 40px; border-right: 1px solid var(--border); }
+  .side h6 { font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: 1px; text-transform: uppercase; margin: 16px 8px 8px; }
+  .side a.item { display: block; padding: 8px 10px; border-radius: 9px; color: var(--text); font-size: 13.5px; }
+  .side a.item:hover { background: var(--panel); text-decoration: none; }
+  .side a.item .meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 3px; font-family: var(--mono); }
+  .side .mini { height: 4px; margin-top: 5px; border-radius: 99px; background: var(--panel-2); overflow: hidden; }
+  .side .mini > i { display: block; height: 100%; background: var(--c, var(--accent)); width: 0; transition: width .4s; }
+  main { padding: 26px 34px 120px; max-width: 1180px; }
+
+  /* ---------- Sections ---------- */
+  section.block { margin-bottom: 46px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .sec-head .kicker { font-family: var(--mono); font-size: 12px; color: var(--c, var(--accent)); letter-spacing: 1px; text-transform: uppercase; }
+  .sec-head h2 { margin: 4px 0 4px; font-size: 24px; letter-spacing: -.3px; }
+  .sec-head p { margin: 0; color: var(--muted); max-width: 720px; }
+  .sec-stats { text-align: right; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .sec-stats b { color: var(--text); font-size: 15px; }
+  .gate { margin: 0 0 16px; padding: 12px 14px; border: 1px dashed var(--border); border-left: 3px solid var(--c, var(--accent)); border-radius: 10px; background: var(--panel); font-size: 13.5px; }
+  .gate b { color: var(--c, var(--accent)); font-family: var(--mono); font-size: 11.5px; letter-spacing: .8px; text-transform: uppercase; margin-right: 6px; }
+  .unlock { display: flex; gap: 8px; flex-wrap: wrap; margin: -6px 0 16px; font-size: 12.5px; color: var(--muted); align-items: center; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); padding: 4px 9px; border-radius: 99px; font-size: 12px; }
+  a.chip:hover { border-color: #3a4152; text-decoration: none; }
+  .chip.yt::before { content: "▶"; color: #ff5b5b; font-size: 9px; }
+  .chip.verified { border-color: rgba(76,195,138,.45); }
+  .chip.verified::after { content: "verified"; font-family: var(--mono); font-size: 10px; color: var(--good); }
+
+  /* ---------- Cards ---------- */
+  .card { border: 1px solid var(--border); background: var(--panel); border-radius: var(--radius); margin-bottom: 10px; transition: border-color .2s, box-shadow .3s; }
+  .card.flash { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(244,183,64,.25); }
+  .card.complete { opacity: .72; }
+  .card-head { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; cursor: pointer; user-select: none; }
+  .ring { width: 38px; height: 38px; }
+  .ring circle { fill: none; stroke-width: 4; }
+  .ring .bg { stroke: var(--panel-2); }
+  .ring .fg { stroke: var(--c, var(--accent)); stroke-linecap: round; transition: stroke-dashoffset .4s; transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .ring text { fill: var(--muted); font: 600 10px var(--mono); }
+  .card-title { font-weight: 600; font-size: 15px; }
+  .card-sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .card-right { text-align: right; font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .card-right .eta { color: var(--text); }
+  .chev { display: inline-block; margin-left: 8px; transition: transform .2s; color: var(--dim); }
+  .card.open .chev { transform: rotate(90deg); }
+  .card-body { display: none; padding: 4px 16px 16px; border-top: 1px solid var(--border); }
+  .card.open .card-body { display: block; }
+  .why { margin: 12px 0 14px; padding: 10px 12px; background: var(--panel-2); border-radius: 9px; font-size: 13.5px; }
+  .why b { color: var(--c, var(--accent)); }
+  .cols { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; }
+  .col h4 { font-family: var(--mono); font-size: 11.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); margin: 6px 0 8px; }
+  .col ul { margin: 0 0 14px; padding-left: 18px; }
+  .col li { margin: 3px 0; font-size: 13.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .task { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 7px 8px; border-radius: 8px; font-size: 13.5px; align-items: start; }
+  .task:hover { background: var(--panel-2); }
+  .task input { margin-top: 3px; accent-color: var(--good); width: 15px; height: 15px; }
+  .task.done span { color: var(--dim); text-decoration: line-through; }
+  .task.next { background: rgba(244,183,64,.10); outline: 1px solid rgba(244,183,64,.35); }
+  .ent { list-style: none; padding: 0 !important; }
+  .ent li { padding: 6px 0 6px 18px; position: relative; border-bottom: 1px dashed var(--border); }
+  .ent li::before { content: "◆"; position: absolute; left: 0; top: 6px; font-size: 9px; color: var(--c, var(--accent)); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 12px; }
+  textarea.notes { width: 100%; min-height: 70px; resize: vertical; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 10px; font: 13px/1.5 var(--mono); }
+  .hint { font-size: 12.5px; color: var(--muted); }
+  .res a { font-size: 13px; }
+
+  /* ---------- Misc ---------- */
+  .intro { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .tile { border: 1px solid var(--border); background: var(--panel); border-radius: var(--radius); padding: 14px; }
+  .tile h3 { margin: 0 0 6px; font-size: 14.5px; }
+  .tile p, .tile li { color: var(--muted); font-size: 13.5px; margin: 0; }
+  .tile ol { margin: 0; padding-left: 18px; }
+  .warn { border-color: rgba(244,183,64,.5); }
+  .warn h3 { color: var(--accent); }
+  .grid-creators { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .creator { border: 1px solid var(--border); background: var(--panel); border-radius: 10px; padding: 10px 12px; }
+  .creator b { font-size: 14px; }
+  .creator p { margin: 4px 0 6px; color: var(--muted); font-size: 12.5px; }
+  table.map { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.map th, table.map td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.map th { font-family: var(--mono); font-size: 11.5px; color: var(--dim); text-transform: uppercase; letter-spacing: .8px; }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 50; max-width: 90vw; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .tag { font-family: var(--mono); font-size: 11px; padding: 2px 7px; border-radius: 6px; background: var(--panel-2); color: var(--muted); margin-left: 6px; }
+  .hide { display: none !important; }
+
+  @media (max-width: 980px) {
+    header.top { grid-template-columns: 1fr; gap: 10px; }
+    .controls { flex-wrap: wrap; }
+    .layout { grid-template-columns: 1fr; }
+    nav.side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; gap: 6px; padding: 10px; }
+    nav.side h6 { display: none; }
+    nav.side a.item { min-width: 150px; background: var(--panel); }
+    main { padding: 18px 14px 100px; }
+    .cols, .intro { grid-template-columns: 1fr; }
+    html { scroll-padding-top: 20px; }
+    header.top { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">FDE<span>/</span>ROADMAP</div>
+  <div class="overall">
+    <div class="line">
+      <span><b id="ov-pct">0%</b> complete · <span id="ov-tasks">0 / 0 tasks</span></span>
+      <span><b id="ov-hours">0 h</b> left · finish ≈ <b id="ov-eta">—</b></span>
+    </div>
+    <div class="bar"><i id="ov-bar"></i></div>
+  </div>
+  <div class="controls">
+    <label class="hpw">hrs/week <input id="hpw" type="number" min="1" max="60" step="0.5" /></label>
+    <button class="btn primary" id="btn-next">What next →</button>
+    <div class="menu">
+      <button class="btn" id="btn-menu" aria-label="More options">⋯</button>
+      <div class="menu-pop" id="menu-pop">
+        <button data-act="expand">Expand all cards</button>
+        <button data-act="collapse">Collapse all cards</button>
+        <button data-act="hide-done">Hide completed cards</button>
+        <button data-act="export">Export progress (JSON)</button>
+        <button data-act="import">Import progress…</button>
+        <button data-act="reset">Reset all progress</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" id="side"></nav>
+  <main id="main"></main>
+</div>
+
+<input type="file" id="import-file" accept="application/json" class="hide" />
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   FDE ROADMAP — all content lives in DATA below. Edit freely.
+   Progress, notes and settings are saved in your browser (localStorage).
+   Use Export / Import (⋯ menu) to move progress between devices.
+   ===================================================================== */
+
+const YT = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+const YT_CHANNEL = (name) => YT(name) + "&sp=EgIQAg%3D%3D";
+
+/* Creators: search links always work, even if a channel renames. */
+const CREATORS = {
+  karpathy:    { name: "Andrej Karpathy", q: "Andrej Karpathy", note: "How LLMs actually work. Builds everything from scratch." },
+  krish:       { name: "Krish Naik", q: "Krish Naik", note: "Broad ML / GenAI / agentic tutorials and end-to-end projects." },
+  campusx:     { name: "CampusX", q: "CampusX", note: "Clear Hindi/English deep dives: Python, ML, LangChain, agents." },
+  fcc:         { name: "freeCodeCamp", q: "freeCodeCamp.org", note: "Long, complete free courses for fundamentals." },
+  corey:       { name: "Corey Schafer", q: "Corey Schafer", note: "The cleanest Python fundamentals tutorials." },
+  arjan:       { name: "ArjanCodes", q: "ArjanCodes", note: "Clean code, design and refactoring in Python." },
+  neetcode:    { name: "NeetCode", q: "NeetCode", note: "Problem patterns: two pointers, stacks, sliding window." },
+  hussein:     { name: "Hussein Nasser", q: "Hussein Nasser", note: "Backend fundamentals: databases, HTTP, proxies." },
+  bbg:         { name: "ByteByteGo", q: "ByteByteGo", note: "System design explained visually." },
+  nana:        { name: "TechWorld with Nana", q: "TechWorld with Nana", note: "Docker, Kubernetes, CI/CD for beginners." },
+  kodekloud:   { name: "KodeKloud", q: "KodeKloud", note: "DevOps, Linux, Docker, cloud labs." },
+  betterstack: { name: "Better Stack", q: "Better Stack", note: "Short, sharp dev tooling, observability and AI tool videos." },
+  jiffy:       { name: "Code in a Jiffy", q: "Code in a Jiffy", note: "Fast practical builds and tool walkthroughs." },
+  visualai:    { name: "Visual AI", q: "Visual AI", note: "Visual explanations of AI concepts." },
+  rajeev:      { name: "Rajeev Kanth", q: "Rajeev Kanth", note: "Your pick: search by name to find the channel." },
+  lab650:      { name: "650 AI Lab", q: "650 AI Lab", note: "Hands-on GenAI and agent experiments." },
+  zach:        { name: "Zachary Huang", q: "Zachary Huang", note: "Agent frameworks and building with LLMs from first principles." },
+  marina:      { name: "Marina Wyss", q: "Marina Wyss", note: "AI/ML engineering careers and interviews." },
+  cole:        { name: "Cole Medin", q: "Cole Medin", note: "Agents, RAG, MCP, n8n: practical builds." },
+  aiwarehouse: { name: "AI Warehouse", q: "AI Warehouse", note: "Reinforcement learning, made visual and fun." },
+  aieng:       { name: "AI Engineer", q: "AI Engineer conference", note: "Conference talks from teams shipping AI in production." },
+  hf:          { name: "Hugging Face", q: "Hugging Face", note: "Open models, transformers, agents courses." },
+  assembly:    { name: "AssemblyAI", q: "AssemblyAI", note: "Speech AI and clear ML concept explainers." },
+  n8n:         { name: "n8n", q: "n8n", note: "Official workflow-automation tutorials." },
+  sam:         { name: "Sam Witteveen", q: "Sam Witteveen", note: "New models and agent frameworks, tested hands-on." },
+  b1b:         { name: "3Blue1Brown", q: "3Blue1Brown", note: "Visual intuition for neural nets and transformers." },
+  mattwolfe:   { name: "Matt Wolfe", q: "Matt Wolfe", note: "Weekly AI news and tools (stay-current only)." },
+  aiforhumans: { name: "AI For Humans", q: "AI For Humans", note: "AI news show (stay-current only)." }
+};
+
+/* Videos whose links were checked when this roadmap was built. */
+const V = {
+  pyFcc:   { title: "Learn Python – Full Course (freeCodeCamp, 4.5h)", url: "https://www.youtube.com/watch?v=rfscVS0vtbw" },
+  sqlFcc:  { title: "SQL Tutorial – Full Database Course (freeCodeCamp, 4h)", url: "https://www.youtube.com/watch?v=HXV3zeQKqGY" },
+  apiFcc:  { title: "Python API Development with FastAPI (freeCodeCamp, 19h)", url: "https://www.youtube.com/watch?v=0sOvCWFmrtA" },
+  llmDeep: { title: "Deep Dive into LLMs like ChatGPT (Karpathy, 3.5h)", url: "https://www.youtube.com/watch?v=7xTGNNLPyMI" },
+  gpt:     { title: "Let's build GPT from scratch (Karpathy, 2h)", url: "https://www.youtube.com/watch?v=kCc8FmEb1nY" },
+  z2h:     { title: "Neural Networks: Zero to Hero (Karpathy course page)", url: "https://karpathy.ai/zero-to-hero.html" }
+};
+
+const DATA = {
+  phases: [
+    {
+      id: "p0", color: "#f4b740", title: "Python fluency (no AI)", tagline: "Rebuild the hands. Logic you already have; syntax recall is what atrophied.",
+      gate: "Solve 5 unseen easy problems in a row, each under 15 minutes, with no AI, edge cases tested with asserts. Not before.",
+      topics: [
+        { id: "p0-strings", title: "Strings & lists", hours: 6,
+          why: "Every log, prompt, CSV row and API payload you touch starts as a string or a list.",
+          learn: ["Slicing, step, negative indexes", "str methods: split, join, strip, replace, find", "List methods, sorting with key=", "List comprehensions", "Repr vs print (debugging text)"],
+          videos: [V.pyFcc], q: "python strings lists tutorial", creators: ["corey", "campusx", "fcc"],
+          do: ["Re-solve the HackerRank text wrap using only slicing and range (no textwrap)", "Re-solve the door mat from memory with if / elif / else and a single mid variable", "Solve 3 easy string problems on HackerRank, unaided, with your time noted"],
+          ent: ["Unicode and encodings (Hindi/regional text in BKT data)", "String building cost: join vs += in loops", "Sanitising user text before it reaches a prompt or SQL"] },
+        { id: "p0-dicts", title: "Dicts & sets", hours: 6,
+          why: "Counting, grouping and de-duplication are 80% of business data work.",
+          learn: ["dict.get, setdefault, items()", "collections.Counter, defaultdict", "Set operations: union, intersection, difference", "Hashability: why lists can't be keys"],
+          q: "python dictionary set counter defaultdict", creators: ["corey", "campusx", "neetcode"],
+          do: ["First non-repeating character, returning None when absent, with asserts", "Group anagrams using a dict of sorted keys", "Word-frequency report of a text file, top 10, without Counter, then with Counter"],
+          ent: ["Dict lookups as O(1) caches in APIs", "Deduplicating customer/dealer records with messy keys", "Why you normalise keys (case, spaces) before grouping"] },
+        { id: "p0-stack", title: "Stacks, queues & recursion", hours: 6,
+          why: "Parsers, undo, retries, job queues and agent task lists are all stacks and queues.",
+          learn: ["list as a stack: append / pop", "collections.deque as a queue", "Recursion: base case, call stack", "LIFO vs FIFO thinking"],
+          q: "stack queue python valid parentheses", creators: ["neetcode", "campusx"],
+          do: ["Parentheses checker FROM MEMORY with a pairs dict and all 8 asserts (the one you owe)", "Implement a MinStack class with push / pop / get_min in O(1)", "BFS shortest path on a small grid using deque"],
+          ent: ["Job queues (Celery, Redis, SQS) are just durable queues", "Retry with backoff = a queue plus a timer", "Agent planners keep a stack/queue of pending steps"] },
+        { id: "p0-patterns", title: "Two pointers & sliding window", hours: 6,
+          why: "The two patterns interviewers reach for most often after hash maps.",
+          learn: ["Two pointers from both ends", "Fast/slow pointers", "Fixed and variable sliding windows"],
+          q: "two pointers sliding window explained", creators: ["neetcode", "campusx"],
+          do: ["Valid palindrome and two-sum on a sorted array", "Longest substring without repeating characters", "Max sum of a 7-day window over daily dispatch numbers (your own list)"],
+          ent: ["Rolling windows = moving averages in dashboards and forecasts", "Streaming metrics: you can't store everything, you window it"] },
+        { id: "p0-functions", title: "Functions & clean code", hours: 5,
+          why: "Readable code is what clients and reviewers judge first.",
+          learn: ["Parameters, defaults, *args / **kwargs", "Scope and pure functions", "Naming rules, type hints, docstrings", "Small functions, single responsibility"],
+          q: "python clean code functions type hints", creators: ["arjan", "corey"],
+          do: ["Refactor one old script of yours into small, typed functions", "Write a naming cheat sheet in your notes (collections plural, booleans is_/has_)", "Run ruff on your code and fix every warning"],
+          ent: ["Code review norms: what a senior reviewer flags", "Type hints let tools catch bugs before production"] },
+        { id: "p0-oop", title: "OOP & dataclasses", hours: 6,
+          why: "Domain models (Order, Dealer, Dispatch) keep enterprise code understandable.",
+          learn: ["Classes, __init__, methods, properties", "Composition over inheritance", "dataclasses and __repr__ / __eq__", "Abstract interfaces (Protocol)"],
+          q: "python oop dataclasses tutorial", creators: ["corey", "arjan", "campusx"],
+          do: ["Model Dealer, Order and Dispatch as dataclasses with validation", "Write a Report class that totals orders by region", "Swap the data source (list vs CSV) behind one interface"],
+          ent: ["Swappable interfaces = swappable LLM providers later", "Domain modelling is the first step of any client engagement"] },
+        { id: "p0-io", title: "Errors, files, JSON/CSV & logging", hours: 5,
+          why: "Real data is dirty; real systems must fail loudly and log clearly.",
+          learn: ["try / except / else / finally, custom exceptions", "pathlib, reading/writing files", "json and csv modules", "logging module instead of print"],
+          q: "python exceptions file handling logging", creators: ["corey", "betterstack"],
+          do: ["Read a messy CSV, skip bad rows, log each skip with the reason", "Write results to JSON and reload them", "Replace every print in one project with logging"],
+          ent: ["Structured logs (JSON) are what observability tools ingest", "Never log secrets or PII"] },
+        { id: "p0-advanced", title: "Generators, decorators & context managers", hours: 5,
+          why: "Streaming LLM responses, retries and timing all use these.",
+          learn: ["Iterators and generators (yield)", "Decorators with functools.wraps", "with blocks and contextlib"],
+          q: "python generators decorators context managers", creators: ["corey", "arjan"],
+          do: ["Generator that streams a large CSV row by row", "A @retry(times=3) decorator with backoff", "A timer context manager that logs elapsed time"],
+          ent: ["Streaming tokens to a UI is a generator", "Retry decorators wrap every external API call"] },
+        { id: "p0-tests", title: "Testing with pytest", hours: 5,
+          why: "Tests are how you prove a deliverable works before a client finds out it doesn't.",
+          learn: ["pytest basics, assert, fixtures", "parametrize for many cases", "Edge cases: empty, None, huge, unicode"],
+          q: "pytest tutorial beginners", creators: ["corey", "arjan"],
+          do: ["Move all your solved problems into a repo with pytest tests", "Use parametrize for the 8 parentheses cases", "Reach 90%+ coverage on your Phase 0 repo"],
+          ent: ["Tests run in CI on every push", "Evals for LLM apps are the same idea with fuzzier checks"] }
+      ]
+    },
+    {
+      id: "p1", color: "#5cc8ff", title: "Engineering foundations", tagline: "The tools every engineer is assumed to know: Git, terminal, SQL, data wrangling, HTTP.",
+      gate: "Write a 3-table SQL query with a window function unaided, and ship a pandas report script from a Git repo with a README.",
+      topics: [
+        { id: "p1-git", title: "Git & GitHub", hours: 5,
+          why: "No Git fluency = no team, no CI, no deploy.",
+          learn: ["add / commit / branch / merge / rebase basics", "Pull requests and reviews", ".gitignore and never committing secrets"],
+          q: "git github tutorial beginners", creators: ["fcc", "kodekloud", "corey"],
+          do: ["Put all Phase 0 code on GitHub with a clean README", "Make one feature branch and merge it through a PR", "Add a .gitignore and a .env.example"],
+          ent: ["Branch protection and required reviews", "Secret scanning on repos"] },
+        { id: "p1-linux", title: "Linux & the terminal", hours: 5,
+          why: "Servers, containers and cloud shells are all Linux.",
+          learn: ["Navigation, files, permissions", "Processes, ports, env vars", "grep, pipes, redirects", "SSH basics"],
+          q: "linux command line tutorial beginners", creators: ["kodekloud", "fcc", "nana"],
+          do: ["Do one week of work only from the terminal for file tasks", "Write a bash script that backs up a folder with a timestamp", "Find which process is using a port and stop it"],
+          ent: ["Least-privilege users on servers", "Environment variables for config, not hardcoded values"] },
+        { id: "p1-env", title: "Environments & packaging", hours: 3,
+          why: "'Works on my machine' kills deliveries.",
+          learn: ["venv vs uv", "requirements / pyproject.toml", "Pinning versions"],
+          q: "python uv package manager tutorial", creators: ["betterstack", "arjan"],
+          do: ["Recreate one project from scratch with uv and a lockfile", "Document setup in 3 commands in the README"],
+          ent: ["Reproducible builds", "Dependency vulnerability scanning"] },
+        { id: "p1-sql", title: "SQL deep: joins, aggregates, windows, CTEs", hours: 12,
+          why: "Enterprise AI starts with SQL. BKT runs on SQL Server.",
+          learn: ["SELECT, WHERE, GROUP BY, HAVING", "INNER / LEFT joins", "CTEs (WITH)", "Window functions: ROW_NUMBER, LAG, SUM OVER", "Indexes and query plans (intro)"],
+          videos: [V.sqlFcc], q: "sql window functions cte tutorial", creators: ["fcc", "hussein", "campusx"],
+          do: ["Load a public sales dataset (e.g. Kaggle Superstore) into SQLite or Postgres", "Write 10 business questions and answer each in SQL (top dealers, MoM growth, rank by region)", "Solve 10 SQL problems on LeetCode/HackerRank unaided"],
+          ent: ["Read-only replicas for AI tools", "Row-level security per region", "Never let an LLM write to production tables"] },
+        { id: "p1-pandas", title: "NumPy & pandas essentials", hours: 10,
+          why: "The fastest way to explore and clean client data.",
+          learn: ["DataFrame basics, indexing, dtypes", "groupby, merge, pivot_table", "Dates and resampling", "Missing values and outliers"],
+          q: "pandas tutorial groupby merge", creators: ["corey", "campusx", "krish"],
+          do: ["Rebuild one of your Power BI views in pandas", "Monthly tonnage by region with month-over-month change", "Export a formatted Excel report with openpyxl"],
+          ent: ["pandas for prototyping, SQL for production pipelines", "Data quality checks before any model sees the data"] },
+        { id: "p1-http", title: "HTTP, REST & calling APIs", hours: 5,
+          why: "Every integration — SAP, OutSystems, LLM providers — is an HTTP call.",
+          learn: ["Methods, status codes, headers", "JSON payloads, auth headers", "requests / httpx, timeouts, retries"],
+          q: "http rest api explained", creators: ["hussein", "bbg", "fcc"],
+          do: ["Call a public API, handle timeouts and non-200s explicitly", "Write a small client class with retry and logging", "Explain GET vs POST vs PUT vs PATCH in your own words in notes"],
+          ent: ["Rate limits and backoff", "Idempotency for retries", "OutSystems can call external REST, so a Python service can sit behind it"] },
+        { id: "p1-async", title: "Async basics", hours: 5,
+          why: "LLM calls are slow I/O; async lets one server handle many at once.",
+          learn: ["async / await, event loop", "asyncio.gather", "Concurrency vs parallelism"],
+          q: "python asyncio explained", creators: ["corey", "arjan", "betterstack"],
+          do: ["Fetch 20 URLs sequentially, then with asyncio + httpx, and compare times", "Add a semaphore to limit concurrency to 5"],
+          ent: ["Concurrency limits protect upstream APIs and your bill"] }
+      ]
+    },
+    {
+      id: "p2", color: "#7c8cff", title: "Backend & APIs", tagline: "Enterprise AI apps are mostly backend: API, auth, database, jobs.",
+      gate: "A FastAPI service with Postgres, JWT auth, role checks, tests and logging that a stranger can run from the README.",
+      topics: [
+        { id: "p2-fastapi", title: "FastAPI", hours: 10,
+          why: "The default way to put Python and AI behind an API.",
+          learn: ["Routes, path/query params, request bodies", "Dependency injection", "Error handling and status codes", "OpenAPI docs"],
+          videos: [V.apiFcc], q: "fastapi tutorial", creators: ["fcc", "campusx", "betterstack"],
+          do: ["Build a CRUD API for Orders with proper status codes", "Add global error handling and request logging", "Explore the auto-generated /docs and test every route"],
+          ent: ["API versioning (/v1)", "Request IDs for tracing across services"] },
+        { id: "p2-pydantic", title: "Pydantic & data validation", hours: 4,
+          why: "Validating inputs and LLM outputs is the same skill.",
+          learn: ["BaseModel, field types, validators", "Settings from env vars", "Serialisation"],
+          q: "pydantic v2 tutorial", creators: ["arjan", "betterstack"],
+          do: ["Strict models for Order and Dealer with custom validators", "Load config with pydantic-settings from .env"],
+          ent: ["Structured LLM outputs are validated with the same models"] },
+        { id: "p2-db", title: "Postgres, SQLAlchemy & migrations", hours: 10,
+          why: "Apps need persistent, consistent data.",
+          learn: ["Postgres basics", "SQLAlchemy ORM vs raw SQL", "Alembic migrations", "Transactions and connection pools"],
+          q: "fastapi postgres sqlalchemy alembic", creators: ["fcc", "hussein"],
+          do: ["Back your Orders API with Postgres via SQLAlchemy", "Create and apply 2 Alembic migrations", "Write one complex report query in raw SQL and expose it"],
+          ent: ["Connection pooling under load", "Backups and point-in-time recovery"] },
+        { id: "p2-auth", title: "Auth: JWT, OAuth2 & RBAC", hours: 8,
+          why: "The first question in every enterprise security review.",
+          learn: ["Hashing passwords", "JWT access tokens", "OAuth2 / SSO concepts", "Role-based access control"],
+          q: "fastapi jwt authentication rbac", creators: ["fcc", "bbg", "hussein"],
+          do: ["Add JWT login to your API", "Add roles: viewer, regional_manager, admin", "Restrict data so a regional manager only sees their region"],
+          ent: ["SSO via Azure AD / Okta in real companies", "Agents need their own identity and least privilege"] },
+        { id: "p2-tests", title: "API testing & quality", hours: 5,
+          why: "Untested APIs break during the client demo.",
+          learn: ["TestClient", "Test databases and fixtures", "Contract thinking: inputs and outputs"],
+          q: "fastapi testing pytest", creators: ["arjan", "corey"],
+          do: ["Test every route including auth failures", "Add a test database fixture that resets per test"],
+          ent: ["Tests as a release gate in CI"] },
+        { id: "p2-jobs", title: "Background jobs, queues & caching", hours: 8,
+          why: "Long LLM tasks can't run inside an HTTP request.",
+          learn: ["Background tasks vs real queues", "Redis basics", "Caching strategies and TTLs"],
+          q: "fastapi background tasks celery redis", creators: ["hussein", "bbg", "betterstack"],
+          do: ["Move a slow report into a background job with status polling", "Cache an expensive query in Redis with a TTL"],
+          ent: ["Idempotent jobs, dead-letter queues", "Caching LLM responses to cut cost"] }
+      ]
+    },
+    {
+      id: "p3", color: "#4cc38a", title: "Ship & operate", tagline: "Docker, CI/CD, cloud, config, monitoring: the gap between a demo and a deployment.",
+      gate: "Your API is containerised, tested in CI on every push, deployed to a public URL, with logs and an uptime alert.",
+      topics: [
+        { id: "p3-docker", title: "Docker", hours: 10,
+          why: "Containers are how your code runs on someone else's infrastructure.",
+          learn: ["Images vs containers", "Dockerfile best practices, multi-stage builds", "Volumes and networking"],
+          q: "docker tutorial for beginners", creators: ["nana", "kodekloud", "fcc"],
+          do: ["Write a small, multi-stage Dockerfile for your API", "Run it with env vars, no secrets baked in", "Get the image under 200 MB"],
+          ent: ["Image scanning for vulnerabilities", "Non-root containers"] },
+        { id: "p3-compose", title: "Docker Compose", hours: 4,
+          why: "Run API + DB + Redis together with one command.",
+          learn: ["Services, depends_on, healthchecks", "Named volumes"],
+          q: "docker compose tutorial", creators: ["nana", "kodekloud"],
+          do: ["Compose file for API + Postgres + Redis", "Add healthchecks so the API waits for the DB"],
+          ent: ["Local parity with production"] },
+        { id: "p3-ci", title: "CI/CD with GitHub Actions", hours: 6,
+          why: "Every push tested and deployable is the professional baseline.",
+          learn: ["Workflows, jobs, steps", "Secrets in Actions", "Build, test, deploy pipeline"],
+          q: "github actions ci cd python", creators: ["nana", "kodekloud", "fcc"],
+          do: ["Run tests and ruff on every push", "Build and push your Docker image on main"],
+          ent: ["Required checks before merge", "Environment approvals for production"] },
+        { id: "p3-cloud", title: "Cloud deploy (GCP Cloud Run / AWS basics)", hours: 10,
+          why: "Clients run on AWS, Azure or GCP; you deploy where they are.",
+          learn: ["Cloud Run or Render free tier", "IAM basics", "Managed Postgres", "Regions and data residency"],
+          q: "deploy fastapi docker cloud run", creators: ["nana", "kodekloud", "betterstack"],
+          do: ["Deploy your API to a public URL", "Connect it to a managed DB", "Set a billing alert before anything else"],
+          ent: ["VPCs and private networking", "Data must stay in India for many Indian clients"] },
+        { id: "p3-ops", title: "Config, secrets, logging & monitoring", hours: 6,
+          why: "If you can't see it failing, you can't keep it running.",
+          learn: ["12-factor config", "Secret managers", "Structured logs, metrics, uptime checks"],
+          q: "observability logging monitoring explained", creators: ["betterstack", "bbg"],
+          do: ["Ship JSON logs to a free log tool", "Add an uptime monitor with an alert to your phone", "Write a one-page runbook: what to do when it's down"],
+          ent: ["SLAs and SLOs", "On-call and incident write-ups"] },
+        { id: "p3-net", title: "Networking & system design basics", hours: 4,
+          why: "Enough to talk architecture with a client's IT team.",
+          learn: ["DNS, HTTPS/TLS", "Load balancers, reverse proxies", "Horizontal vs vertical scaling"],
+          q: "system design basics explained", creators: ["bbg", "hussein"],
+          do: ["Draw your deployed system as a diagram and explain each box out loud", "Watch 3 ByteByteGo system design basics and summarise each in 5 lines"],
+          ent: ["Firewalls and allow-lists at enterprise sites"] }
+      ]
+    },
+    {
+      id: "p4", color: "#e879f9", title: "LLM engineering core", tagline: "How LLMs work, then RAG, structured outputs, evals and observability.",
+      gate: "A RAG service with citations and an eval set of 50+ questions, tracked accuracy, latency and cost per query.",
+      topics: [
+        { id: "p4-how", title: "How LLMs actually work", hours: 8,
+          why: "You can't debug or scope what you don't understand.",
+          learn: ["Tokens and tokenisation", "Pretraining vs fine-tuning vs RLHF", "Context windows, sampling, temperature", "Why models hallucinate"],
+          videos: [V.llmDeep, V.gpt, V.z2h], q: "how large language models work", creators: ["karpathy", "b1b", "visualai"],
+          do: ["Watch the deep dive at 1.25x, pausing to write 1 line per section", "Explain tokens, context window and temperature to a non-technical friend", "Count tokens and cost for 10 real BKT-style prompts"],
+          ent: ["Token cost x volume = the monthly bill you quote a client", "Data sent to an API leaves the building"] },
+        { id: "p4-api", title: "Calling LLM APIs well", hours: 5,
+          why: "Latency, cost and reliability are decided here.",
+          learn: ["Chat APIs, system prompts", "Streaming", "Timeouts, retries, fallbacks", "Prompt caching"],
+          q: "llm api python streaming", creators: ["sam", "betterstack", "krish"],
+          do: ["Call two providers behind one interface", "Stream a response to the terminal", "Log tokens, latency and cost per call"],
+          ent: ["Vendor lock-in vs swappable providers", "Rate limits at scale"] },
+        { id: "p4-structured", title: "Prompting & structured outputs", hours: 5,
+          why: "Business systems need JSON, not prose.",
+          learn: ["Clear instructions, examples, constraints", "JSON schema / Pydantic outputs", "Validation and repair loops"],
+          q: "llm structured output pydantic", creators: ["sam", "cole", "campusx"],
+          do: ["Extract fields from 20 messy invoice/order texts into a Pydantic model", "Measure how many pass validation; fix prompts until 95%+"],
+          ent: ["Never trust model output without validation"] },
+        { id: "p4-tools", title: "Tool / function calling", hours: 5,
+          why: "Tools let models act: query DBs, call APIs, update systems.",
+          learn: ["Tool schemas", "The tool-call loop", "Error handling in tools"],
+          q: "llm function calling tutorial", creators: ["sam", "cole", "zach"],
+          do: ["Give a model 2 tools (sales lookup, weather) and handle the loop yourself, no framework"],
+          ent: ["Read-only tools by default", "Every tool call logged and attributable"] },
+        { id: "p4-embed", title: "Embeddings & vector databases", hours: 6,
+          why: "The retrieval layer under most enterprise assistants.",
+          learn: ["What embeddings are", "Cosine similarity", "Vector DBs: Chroma, Qdrant, pgvector"],
+          q: "embeddings vector database explained", creators: ["visualai", "campusx", "hf"],
+          do: ["Embed 200 product/spec descriptions and search them by meaning", "Compare pgvector with Chroma on the same data"],
+          ent: ["Keeping vectors in sync when source data changes"] },
+        { id: "p4-rag", title: "RAG: basic to advanced", hours: 12,
+          why: "Document Q&A is the most requested enterprise AI use case.",
+          learn: ["Chunking strategies", "Hybrid search (BM25 + vectors)", "Reranking", "Metadata filters, citations", "Parsing PDFs, tables, scans"],
+          q: "advanced rag tutorial hybrid search reranking", creators: ["campusx", "cole", "krish", "hf"],
+          do: ["Plain RAG over 20 PDFs with citations", "Add hybrid search and a reranker; measure the difference", "Handle one scanned PDF with OCR"],
+          ent: ["Permission-aware retrieval (users only see allowed docs)", "Baselines first: plain retrieval often beats fancy memory systems"] },
+        { id: "p4-evals", title: "Evals", hours: 8,
+          why: "Evals separate a demo from a deployment. Your biggest gap.",
+          learn: ["Golden datasets", "Exact-match vs LLM-as-judge", "RAG metrics: faithfulness, relevance", "Regression testing prompts"],
+          q: "llm evaluation tutorial ragas deepeval", creators: ["aieng", "hf", "cole"],
+          do: ["Write 50 Q/A pairs for your RAG, including 10 unanswerable", "Score with an LLM judge and check 20 judgements by hand", "Run evals automatically in CI on every prompt change"],
+          ent: ["Evals continue after launch on real traffic", "Every metric traceable to raw data"] },
+        { id: "p4-obs", title: "LLM observability", hours: 6,
+          why: "You must see every prompt, response, cost and failure in production.",
+          learn: ["Traces and spans", "Langfuse / LangSmith", "Cost and latency dashboards"],
+          q: "langfuse tutorial llm observability", creators: ["betterstack", "aieng", "cole"],
+          do: ["Instrument your RAG with Langfuse", "Build a cost-per-query and p95 latency view"],
+          ent: ["PII in traces must be masked", "Budgets and alerts per team"] }
+      ]
+    },
+    {
+      id: "p5", color: "#ff8a65", title: "Agents & automation", tagline: "Agents, LangGraph, MCP, text-to-SQL and workflow automation with human gates.",
+      gate: "A LangGraph agent with tools, a human-approval step and tracing, plus one MCP server you wrote yourself.",
+      topics: [
+        { id: "p5-patterns", title: "Agent patterns", hours: 6,
+          why: "Knowing when NOT to use an agent is the senior skill.",
+          learn: ["Workflows vs agents", "Router, ReAct, planner-executor, supervisor", "Failure modes: loops, drift, cost blowups"],
+          q: "ai agent design patterns explained", creators: ["zach", "sam", "aieng", "krish"],
+          do: ["For 5 business problems, decide: plain code, workflow or agent, and justify in notes", "Build a router that sends questions to SQL, RAG or a human"],
+          ent: ["A cheap router model in front of expensive models", "Max-steps and budget limits on every agent"] },
+        { id: "p5-langgraph", title: "LangGraph", hours: 10,
+          why: "The most common production agent framework right now.",
+          learn: ["State, nodes, edges", "Checkpoints and persistence", "Human-in-the-loop interrupts", "Subgraphs"],
+          q: "langgraph tutorial", creators: ["campusx", "krish", "cole"],
+          do: ["Rebuild your tool-calling agent in LangGraph", "Add an approval interrupt before any write action", "Persist state so a run survives a restart"],
+          ent: ["Approval gates for anything that commits money, dates or data"] },
+        { id: "p5-mcp", title: "MCP (Model Context Protocol)", hours: 6,
+          why: "The standard way to plug tools and data into any AI client.",
+          learn: ["Servers, tools, resources", "Transports", "Auth for MCP servers"],
+          q: "build mcp server python", creators: ["cole", "betterstack", "jiffy"],
+          do: ["Write an MCP server exposing read-only sales queries over SQLite", "Connect it to Claude Desktop and test 10 questions"],
+          ent: ["Read-only by default, deny beats allow, log every query"] },
+        { id: "p5-sql", title: "Text-to-SQL with guardrails", hours: 8,
+          why: "Ask-your-data is the BKT capstone and a top enterprise request.",
+          learn: ["Schema descriptions and few-shot examples", "SELECT-only enforcement", "Ambiguity handling: ask, don't guess"],
+          q: "text to sql llm agent tutorial", creators: ["krish", "cole", "campusx"],
+          do: ["Text-to-SQL over your sales DB with a SELECT-only validator", "Eval set of 50 questions including ambiguous ones that should trigger a clarifying question"],
+          ent: ["Row limits, timeouts, read replicas", "Calendar vs fiscal quarter: ambiguity is the real failure"] },
+        { id: "p5-n8n", title: "Workflow automation with n8n", hours: 6,
+          why: "Many client wins are automations, not chatbots.",
+          learn: ["Triggers, nodes, credentials", "AI nodes", "Error workflows"],
+          q: "n8n ai automation tutorial", creators: ["n8n", "cole", "jiffy"],
+          do: ["Self-host n8n with Docker", "Email/ticket triage: classify, extract, route, log to a sheet"],
+          ent: ["Self-hosting for data control", "When n8n is enough vs when to write code"] },
+        { id: "p5-context", title: "Memory & context engineering", hours: 5,
+          why: "What goes into the context window decides quality and cost.",
+          learn: ["Short vs long-term memory", "Summarisation and retrieval of history", "Context budgets"],
+          q: "context engineering llm agents", creators: ["zach", "aieng", "sam"],
+          do: ["Compare plain retrieval of chat history vs a memory library on 20 test conversations"],
+          ent: ["Memory stores are data stores: retention and deletion rules apply"] },
+        { id: "p5-multimodal", title: "Documents, vision & speech", hours: 4,
+          why: "Factories run on scans, photos, drawings and calls.",
+          learn: ["OCR and document parsing", "Vision-language models", "Speech-to-text (Whisper)"],
+          q: "document parsing ocr llm vision", creators: ["assembly", "hf", "cole"],
+          do: ["Extract a table from a scanned PDF to CSV", "Transcribe one of your interview recordings with Whisper"],
+          ent: ["Defect photos + spec text in one search index (manufacturing)"] }
+      ]
+    },
+    {
+      id: "p6", color: "#f87171", title: "Enterprise readiness", tagline: "Security, identity, guardrails, cost control, self-hosting, legacy integration, compliance.",
+      gate: "A security and cost review of your capstone: threats listed, PII masked, roles enforced, budget alerts set, fallback model tested.",
+      topics: [
+        { id: "p6-security", title: "AI security: OWASP LLM Top 10, prompt injection, PII", hours: 8,
+          why: "Security reviews kill more AI projects than accuracy does.",
+          learn: ["Prompt injection (direct and indirect)", "Data exfiltration via tools", "PII detection and masking (Presidio)", "OWASP Top 10 for LLM apps"],
+          q: "prompt injection explained owasp llm top 10", creators: ["betterstack", "aieng", "bbg"],
+          do: ["Attack your own RAG with 10 injection attempts and log what worked", "Mask PII in logs and traces with Presidio"],
+          ent: ["Threat model document per project", "Red-team before go-live"] },
+        { id: "p6-identity", title: "Identity & least privilege for agents", hours: 6,
+          why: "An agent with broad access is an open credit card.",
+          learn: ["Service accounts vs user delegation", "Short-lived credentials", "Audit trails"],
+          q: "ai agent identity access control", creators: ["bbg", "aieng"],
+          do: ["Give your agent its own identity and scoped DB role", "Write an audit log: who asked, which tool, what data"],
+          ent: ["Agent identity is now a product category (IBM, NVIDIA, 1Password)"] },
+        { id: "p6-guardrails", title: "Guardrails & human gates", hours: 5,
+          why: "Some actions must never happen without a person.",
+          learn: ["Input/output validation", "Policy checks", "Human approval design"],
+          q: "llm guardrails tutorial", creators: ["aieng", "cole"],
+          do: ["Add an approval gate for any message that promises dates or money", "Block off-topic and unsafe requests with tests proving it"],
+          ent: ["'The AI said it' is not a defence; gates are"] },
+        { id: "p6-gateway", title: "LLM gateway, fallbacks & cost control", hours: 6,
+          why: "Vendor price changes and outages hit your margin and uptime.",
+          learn: ["LiteLLM or similar gateway", "Fallback models, retries", "Budgets, rate limits, caching"],
+          q: "litellm proxy tutorial", creators: ["betterstack", "cole"],
+          do: ["Route all calls through a gateway with a fallback model", "Set per-key budgets and alert at 80%"],
+          ent: ["Cost per task, not per token, is what the client cares about"] },
+        { id: "p6-selfhost", title: "Open vs closed models & self-hosting", hours: 10,
+          why: "'Can this run on our servers?' is a standard manufacturing question.",
+          learn: ["Ollama, vLLM", "Quantisation (GGUF, AWQ)", "GPU sizing and throughput", "Prefill vs decode"],
+          q: "vllm ollama self host llm tutorial", creators: ["hf", "sam", "betterstack"],
+          do: ["Run a 7–9B model locally on your RTX 3070", "Benchmark it vs an API on your eval set: quality, latency, cost"],
+          ent: ["Total cost of ownership: hardware + ops vs API bills", "Data never leaves the plant"] },
+        { id: "p6-legacy", title: "Integrating legacy systems", hours: 5,
+          why: "The client's SAP, SQL Server and Excel are where the value is.",
+          learn: ["SAP OData / RFC concepts", "SOAP and XML", "SQL Server connectivity", "Calling Python services from low-code (OutSystems)"],
+          q: "sap odata api python integration", creators: ["kodekloud", "hussein"],
+          do: ["Read from SQL Server with pyodbc in a read-only account", "Expose a Python endpoint and call it from an OutSystems screen at work (with approval)"],
+          ent: ["Integration is 50% of FDE time", "Change windows and IT approvals"] },
+        { id: "p6-compliance", title: "Compliance & data governance", hours: 5,
+          why: "BKT sells into Europe; Indian clients face DPDP.",
+          learn: ["India DPDP Act basics", "EU AI Act risk tiers and labelling", "Data residency, retention, deletion"],
+          q: "eu ai act explained dpdp act india", creators: ["aieng", "marina"],
+          do: ["Write a one-page data-handling note for your capstone: what data, where, how long, who sees it"],
+          ent: ["Legal sign-off is part of the project plan, not an afterthought"] }
+      ]
+    },
+    {
+      id: "p7", color: "#a3e635", title: "FDE craft", tagline: "Discovery, scoping, estimation, ROI, proposals and delivery. The part no course teaches well.",
+      gate: "Scope a random industry problem out loud in 10 minutes: architecture, open vs paid, timeline, risks, metric. Do 10 drills.",
+      topics: [
+        { id: "p7-discovery", title: "Discovery & requirement elicitation", hours: 6,
+          why: "Top AI agents miss ~40% of hidden requirements. Humans who don't are the moat.",
+          learn: ["Stakeholder interviews", "Acceptance criteria", "Data access, permissions, hardware constraints", "Read: 'Can LLM Agents Be Forward-Deployed Engineers?' (arXiv 2611.03551)"],
+          q: "requirements gathering stakeholder interview", creators: ["marina", "aieng"],
+          do: ["Interview one BKT stakeholder and write 10 real questions they'd ask the data", "Write acceptance criteria for one feature in testable form"],
+          ent: ["Discovery doc signed off before build"] },
+        { id: "p7-scoping", title: "Scoping & estimation", hours: 5,
+          why: "Clients ask 'how long and how much' in the first meeting.",
+          learn: ["Break work into milestones", "Estimate ranges, not points", "Risk buffers"],
+          q: "software estimation techniques", creators: ["bbg", "marina"],
+          do: ["Estimate your capstone, then track actuals vs estimate weekly in notes"],
+          ent: ["Fixed-scope vs time-and-materials engagements"] },
+        { id: "p7-design", title: "AI system design trade-offs", hours: 8,
+          why: "The 'tire manufacturing' conversation, done properly.",
+          learn: ["Build vs buy", "Open vs closed models", "Batch vs real-time", "Where it fails and how you'd know"],
+          q: "ai system design interview", creators: ["bbg", "aieng", "marina"],
+          do: ["Do 10 scoping drills with your mentor chat (paste: 'Give me a scoping drill')", "Draw 3 reference architectures: RAG, text-to-SQL, vision QC"],
+          ent: ["Every design states its failure modes and monitoring"] },
+        { id: "p7-roi", title: "Metrics & ROI framing", hours: 4,
+          why: "CFOs fund numbers, not demos.",
+          learn: ["Baseline before build", "Hours saved, error reduction, revenue influence", "Measuring honestly"],
+          q: "how to measure roi of ai projects", creators: ["aieng", "marina"],
+          do: ["Define baseline + target metric for both capstones before building"],
+          ent: ["If it can't be measured, say so up front"] },
+        { id: "p7-sow", title: "Proposals & SOWs", hours: 4,
+          why: "The document that sets scope, price and expectations.",
+          learn: ["Problem, scope, out-of-scope", "Milestones and acceptance", "Assumptions and risks"],
+          q: "statement of work template software project", creators: ["marina"],
+          do: ["Write a 2-page SOW for the BKT assistant"],
+          ent: ["Out-of-scope section prevents scope creep"] },
+        { id: "p7-delivery", title: "UAT, rollout & handoff", hours: 4,
+          why: "A project isn't done until someone else can run it.",
+          learn: ["User acceptance testing", "Phased rollout", "Runbooks and training"],
+          q: "user acceptance testing explained", creators: ["bbg", "aieng"],
+          do: ["Run UAT with 3 users and log every issue", "Write the handoff runbook"],
+          ent: ["Support model after handoff"] },
+        { id: "p7-comms", title: "Communication & demos", hours: 4,
+          why: "You explain trade-offs to non-technical buyers weekly.",
+          learn: ["STAR stories with numbers", "Demo scripts", "Explaining risk without scaring"],
+          q: "how to give a technical demo", creators: ["marina", "aieng"],
+          do: ["Rewrite your Bomotix story as 3 STAR stories with verified numbers", "Record a 5-minute demo of a capstone and watch it back"],
+          ent: ["Interviews test exactly this"] }
+      ]
+    }
+  ],
+
+  projects: [
+    { id: "pr-interview", after: "p0", title: "Interview Analyzer", level: "Beginner", hours: 12,
+      goal: "Turn your 60+ interview recordings into a ranked list of your real weak spots.",
+      steps: ["Transcribe 5 recordings with faster-whisper", "Extract every interviewer question into a CSV", "Tag each question by topic (rules first, LLM later)", "Score your own answers 1–5 by listening back", "Produce a ranked gap list and put it in your notes"],
+      hints: ["Start with 5 recordings, not 60", "Use the 'small' Whisper model on your GPU", "Keep raw transcripts; never overwrite them"],
+      res: [{ t: "faster-whisper (GitHub)", u: "https://github.com/SYSTRAN/faster-whisper" }, { t: "OpenAI Whisper (GitHub)", u: "https://github.com/openai/whisper" }],
+      q: "faster whisper python transcription tutorial", creators: ["assembly", "betterstack"] },
+    { id: "pr-salesreport", after: "p1", title: "Sales Report CLI", level: "Beginner", hours: 6,
+      goal: "A command-line tool that turns a sales CSV into a formatted Excel summary.",
+      steps: ["argparse: input file, output file, month", "pandas: totals by region, top 10 dealers, MoM change", "Write a formatted Excel with openpyxl", "pytest for the calculation functions", "README with one-line usage"],
+      hints: ["Use a public dataset (Kaggle Superstore) if BKT data can't leave work", "Keep calculations in pure functions so they're testable"],
+      res: [{ t: "pandas user guide", u: "https://pandas.pydata.org/docs/user_guide/index.html" }, { t: "Kaggle datasets", u: "https://www.kaggle.com/datasets" }],
+      q: "pandas excel report automation python", creators: ["corey", "campusx"] },
+    { id: "pr-dispatchapi", after: "p2", title: "Dispatch Tracker API", level: "Beginner+", hours: 10,
+      goal: "A FastAPI + Postgres API with auth and roles, fully tested.",
+      steps: ["Models: Plant, Dealer, Dispatch", "CRUD routes with validation", "JWT auth with viewer and admin roles", "Tests for every route", "Docker Compose for API + DB"],
+      hints: ["Copy nothing you can't explain line by line", "Write the tests for auth failures first"],
+      res: [{ t: "FastAPI tutorial (official)", u: "https://fastapi.tiangolo.com/tutorial/" }],
+      q: "fastapi postgres jwt project", creators: ["fcc", "campusx"] },
+    { id: "pr-digest", after: "p3", title: "AI News / GitHub Trending Digest", level: "Intermediate", hours: 10,
+      goal: "Your own daily brief: fetch, summarise with an LLM, email, on a schedule.",
+      steps: ["Fetch GitHub trending or RSS feeds", "Summarise each item with an LLM into a fixed schema", "Render an HTML email", "Schedule with GitHub Actions cron", "Log tokens and cost per run"],
+      hints: ["Validate the LLM output with Pydantic", "Store raw inputs so you can re-run summaries"],
+      res: [{ t: "Reference: github_trending pipeline", u: "https://github.com/parthkhungar33/github_trending" }, { t: "GitHub Actions docs", u: "https://docs.github.com/en/actions" }],
+      q: "github actions cron python llm newsletter", creators: ["jiffy", "betterstack"] },
+    { id: "pr-pdfqa", after: "p4", title: "PDF Policy Q&A with citations", level: "Intermediate", hours: 12,
+      goal: "Ask questions over 20 PDFs and get answers with page citations, measured by evals.",
+      steps: ["Parse PDFs, keep page numbers", "Chunk + embed + store", "Answer with citations", "Eval set of 50 questions incl. unanswerable", "Report accuracy, latency and cost"],
+      hints: ["Measure plain retrieval before adding tricks", "Unanswerable questions should get 'I don't know'"],
+      res: [{ t: "Hugging Face LLM course", u: "https://huggingface.co/learn/llm-course" }],
+      q: "rag pdf question answering citations tutorial", creators: ["campusx", "cole", "krish"] },
+    { id: "pr-forecast", after: "p4", title: "Demand Forecast with Chronos", level: "Intermediate", hours: 6,
+      goal: "Zero-shot forecasting on a monthly sales series, compared to a naive baseline.",
+      steps: ["Prepare a monthly series per region", "Naive and seasonal-naive baselines", "Forecast with Chronos (tiny/small)", "Compare errors honestly", "Write 5 lines: would you trust it for planning?"],
+      hints: ["Always beat a dumb baseline before claiming success"],
+      res: [{ t: "Chronos forecasting (GitHub)", u: "https://github.com/amazon-science/chronos-forecasting" }],
+      q: "chronos time series forecasting tutorial", creators: ["hf", "krish"] },
+    { id: "pr-triage", after: "p5", title: "n8n Email / Ticket Triage", level: "Intermediate", hours: 6,
+      goal: "Classify, extract and route incoming messages with a human check.",
+      steps: ["Self-host n8n in Docker", "Trigger on new email or form", "LLM node: category + extracted fields", "Route by category; low confidence goes to a human", "Log every run to a sheet"],
+      hints: ["Design the human fallback first"],
+      res: [{ t: "n8n docs", u: "https://docs.n8n.io/" }],
+      q: "n8n email classification ai workflow", creators: ["n8n", "cole"] },
+    { id: "pr-mcp", after: "p5", title: "MCP Server over a Sales DB", level: "Intermediate", hours: 8,
+      goal: "Let any MCP client ask safe, read-only questions of a sales database.",
+      steps: ["SQLite DB from your sales dataset", "Tools: list_tables, describe_table, run_select", "Reject anything that isn't SELECT; add row limits", "Log every query", "Test 20 questions from Claude Desktop"],
+      hints: ["Deny beats allow", "Test with malicious inputs too"],
+      res: [{ t: "Model Context Protocol docs", u: "https://modelcontextprotocol.io/" }, { t: "Reference design: metabase-mcp", u: "https://github.com/1luvc0d3/metabase-mcp" }],
+      q: "mcp server python tutorial", creators: ["cole", "jiffy"] }
+  ],
+
+  capstones: [
+    { id: "cap-bkt", after: "p5", title: "Capstone A — Sales Intelligence Assistant (text-to-SQL)", hours: 60,
+      goal: "Ask-your-sales-data for regional managers. Built on BKT data with approval, or a public dataset if approval stalls.",
+      metric: "Answer accuracy on a 100-question eval set, analyst hours saved per week, cost per answered question.",
+      steps: ["Discovery: interview 2 stakeholders, collect 30 real questions, write acceptance criteria", "Data: read-only replica or anonymised extract; schema docs for every table used", "Text-to-SQL with few-shot examples and SELECT-only validation", "Eval set: 100 questions incl. ambiguous and unanswerable; baseline score", "FastAPI service with SSO/JWT and region-level RBAC", "Guardrails: row limits, timeouts, PII masking, clarifying questions for ambiguity", "Observability: traces, cost per query, p95 latency", "Docker + CI + deploy; OutSystems or simple web UI calls it", "Pilot with 3 users for 2 weeks; measure the metric honestly", "Handoff: runbook, SOW-style summary and ROI one-pager"],
+      res: [{ t: "Datasette Agent (reference design)", u: "https://simonwillison.net/2026/May/21/datasette-agent/" }, { t: "Paper: Can LLM Agents Be FDEs? (arXiv)", u: "https://arxiv.org/abs/2611.03551" }] },
+    { id: "cap-docs", after: "p6", title: "Capstone B — Enterprise Document Intelligence (RAG)", hours: 50,
+      goal: "Q&A over manuals, SOPs, specs and scanned documents with citations and permissions.",
+      metric: "Faithfulness and answer accuracy on an eval set, % questions answered with correct citation, time-to-answer vs manual search.",
+      steps: ["Discovery: which documents, who may see what, top 30 questions", "Ingestion: PDFs, scans (OCR), tables; keep page and section metadata", "Chunking + hybrid search + reranking; compare to plain baseline", "Permission-aware retrieval by role/department", "Answers with citations and 'I don't know' when unsure", "Eval set and CI regression checks", "Feedback buttons that feed new eval cases", "Security review: injection tests, PII, data residency", "Deploy with cost/latency dashboard", "Demo + handoff runbook"],
+      res: [{ t: "Hugging Face LLM course", u: "https://huggingface.co/learn/llm-course" }, { t: "OWASP GenAI Security Project", u: "https://genai.owasp.org/" }] }
+  ],
+
+  syllabusMap: [
+    ["Python & Linux Foundations", "Phase 0, Phase 1"],
+    ["Modern API Development", "Phase 2"],
+    ["Cloud Fundamentals & Networking", "Phase 3"],
+    ["Containerization & CI/CD", "Phase 3"],
+    ["LLM Fundamentals & Prompting", "Phase 4"],
+    ["Vector Search & Core RAG", "Phase 4"],
+    ["Enterprise Graph Architecture (Neo4j)", "Optional after Phase 4 (only if a client needs graphs)"],
+    ["Multimodal RAG & Vision AI", "Phase 5 (documents, vision & speech)"],
+    ["Agentic Frameworks & LangGraph", "Phase 5"],
+    ["Advanced Agent Orchestration", "Phase 5"],
+    ["Legacy Systems & Integrations", "Phase 6"],
+    ["Identity & Access Management", "Phase 2 (auth), Phase 6 (agent identity)"],
+    ["Production AI Security & Guardrails", "Phase 6"],
+    ["AI Observability & Gateway Management", "Phase 4, Phase 6"],
+    ["AI Consulting & Delivery (SOW, ROI, UAT)", "Phase 7"],
+    ["Capstones: OmniGuard / AuditMesh", "Capstone A / Capstone B (your own, more credible)"],
+    ["System Design bootcamp: inference engineering, self-hosting", "Phase 6 (self-hosting), later deep dive"],
+    ["System Design bootcamp: voice AI, SaaS launch", "Optional, after you're hired"]
+  ]
+};
+
+/* ===================================================================== */
+const LS_KEY = "fde-roadmap-v1";
+const state = loadState();
+function loadState() {
+  const base = { done: {}, notes: {}, open: {}, hpw: 3.5, hideDone: false };
+  try { const s = JSON.parse(localStorage.getItem(LS_KEY)); if (s && typeof s === "object") return Object.assign(base, s); } catch (e) {}
+  return base;
+}
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* Build units (topics, projects, capstones) with task ids, in learning order. */
+const UNITS = {};
+const SEQ = [];
+function addUnit(u, kind, phase, items) {
+  u.kind = kind; u.phase = phase;
+  u.tasks = items.map((text, i) => ({ id: u.id + "-t" + i, text }));
+  UNITS[u.id] = u; SEQ.push(u);
+}
+DATA.phases.forEach((p) => {
+  p.topics.forEach((t) => addUnit(t, "topic", p, t.do));
+  DATA.projects.filter((x) => x.after === p.id).forEach((x) => addUnit(x, "project", p, x.steps));
+  DATA.capstones.filter((x) => x.after === p.id).forEach((x) => addUnit(x, "capstone", p, x.steps));
+});
+
+const doneCount = (u) => u.tasks.filter((t) => state.done[t.id]).length;
+const remainingHours = (u) => u.hours * (1 - doneCount(u) / u.tasks.length);
+function etas() {
+  const hpw = Math.max(0.5, Number(state.hpw) || 3.5);
+  let cum = 0; const map = {}; const now = Date.now();
+  SEQ.forEach((u) => { cum += remainingHours(u); map[u.id] = new Date(now + (cum / hpw) * 7 * 864e5); });
+  return { map, total: cum };
+}
+const fmtDate = (d) => d.toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+
+/* ---------- Rendering ---------- */
+function ring(done, total, color) {
+  const r = 15, c = 2 * Math.PI * r, off = c * (1 - (total ? done / total : 0));
+  return `<svg class="ring" viewBox="0 0 38 38" style="--c:${color}"><circle class="bg" cx="19" cy="19" r="${r}"/><circle class="fg" cx="19" cy="19" r="${r}" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}"/><text x="19" y="22.5" text-anchor="middle">${done}/${total}</text></svg>`;
+}
+function creatorChips(q, keys) {
+  const general = `<a class="chip yt" target="_blank" rel="noopener" href="${YT(q)}">YouTube: ${esc(q)}</a>`;
+  return general + (keys || []).map((k) => CREATORS[k] ? `<a class="chip yt" target="_blank" rel="noopener" href="${YT(q + " " + CREATORS[k].q)}">${esc(CREATORS[k].name)}</a>` : "").join("");
+}
+function videoChips(list) {
+  return (list || []).map((v) => `<a class="chip yt verified" target="_blank" rel="noopener" href="${v.url}">${esc(v.title)}</a>`).join("");
+}
+function taskList(u) {
+  return u.tasks.map((t) => `<label class="task ${state.done[t.id] ? "done" : ""}" data-task="${t.id}"><input type="checkbox" data-tid="${t.id}" ${state.done[t.id] ? "checked" : ""}/><span>${esc(t.text)}</span></label>`).join("");
+}
+function notesBox(u) {
+  return `<h4>My notes</h4><textarea class="notes" data-note="${u.id}" placeholder="What I learned, links, mistakes, time taken…">${esc(state.notes[u.id] || "")}</textarea>`;
+}
+function cardHead(u, sub) {
+  const d = doneCount(u), n = u.tasks.length;
+  return `<div class="card-head" data-toggle="${u.id}">
+    <span data-ring="${u.id}">${ring(d, n, u.phase.color)}</span>
+    <div><div class="card-title">${esc(u.title)}${u.kind !== "topic" ? `<span class="tag">${u.kind}</span>` : ""}${u.level ? `<span class="tag">${esc(u.level)}</span>` : ""}</div><div class="card-sub">${esc(sub)}</div></div>
+    <div class="card-right">${u.hours} h<span class="chev">›</span><br/><span class="eta" data-eta="${u.id}">—</span></div>
+  </div>`;
+}
+function topicCard(t) {
+  return `<div class="card ${state.open[t.id] ? "open" : ""}" id="u-${t.id}" data-unit="${t.id}" style="--c:${t.phase.color}">
+    ${cardHead(t, t.why)}
+    <div class="card-body">
+      <div class="why"><b>Why it matters:</b> ${esc(t.why)}</div>
+      <div class="cols">
+        <div class="col">
+          <h4>Learn</h4><ul>${t.learn.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          <h4>Watch</h4><div class="chips">${videoChips(t.videos)}${creatorChips(t.q, t.creators)}</div>
+          <h4>Enterprise layer</h4><ul class="ent">${t.ent.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        </div>
+        <div class="col">
+          <h4>Do (no AI first, 25 min rule)</h4>${taskList(t)}
+          <div class="actions" style="margin-top:12px">
+            <button class="btn small" data-prompt="guide" data-uid="${t.id}">Copy “guide me” prompt</button>
+            <button class="btn small" data-prompt="review" data-uid="${t.id}">Copy “review my work” prompt</button>
+            <button class="btn small" data-prompt="quiz" data-uid="${t.id}">Copy “quiz me” prompt</button>
+          </div>
+          ${notesBox(t)}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function projectCard(p) {
+  const res = (p.res || []).map((r) => `<li><a target="_blank" rel="noopener" href="${r.u}">${esc(r.t)}</a></li>`).join("");
+  const isCap = p.kind === "capstone";
+  return `<div class="card ${state.open[p.id] ? "open" : ""}" id="u-${p.id}" data-unit="${p.id}" style="--c:${p.phase.color}">
+    ${cardHead(p, p.goal)}
+    <div class="card-body">
+      <div class="why"><b>${isCap ? "Goal" : "What you build"}:</b> ${esc(p.goal)}${p.metric ? `<br/><b>Success metric:</b> ${esc(p.metric)}` : ""}</div>
+      <div class="cols">
+        <div class="col">
+          ${p.hints ? `<h4>Hints</h4><ul>${p.hints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          <h4>Free resources</h4><ul class="res">${res}</ul>
+          ${p.q ? `<h4>Watch</h4><div class="chips">${creatorChips(p.q, p.creators)}</div>` : ""}
+          <p class="hint">Unlocks after: ${esc(p.phase.title)}</p>
+        </div>
+        <div class="col">
+          <h4>${isCap ? "Milestones" : "Steps"}</h4>${taskList(p)}
+          <div class="actions" style="margin-top:12px">
+            <button class="btn small" data-prompt="guide" data-uid="${p.id}">Copy “guide me” prompt</button>
+            <button class="btn small" data-prompt="review" data-uid="${p.id}">Copy “review my work” prompt</button>
+          </div>
+          ${notesBox(p)}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function phaseSection(p) {
+  const after = [...DATA.projects, ...DATA.capstones].filter((x) => x.after === p.id);
+  const hrs = p.topics.reduce((a, t) => a + t.hours, 0);
+  return `<section class="block" id="sec-${p.id}" style="--c:${p.color}">
+    <div class="sec-head">
+      <div><div class="kicker">Phase ${p.id.slice(1)} · ${hrs} h</div><h2>${esc(p.title)}</h2><p>${esc(p.tagline)}</p></div>
+      <div class="sec-stats"><b data-pstat="${p.id}">0%</b><br/>done by <span data-peta="${p.id}">—</span></div>
+    </div>
+    <div class="gate"><b>Exit gate</b>${esc(p.gate)}</div>
+    ${after.length ? `<div class="unlock">Unlocks: ${after.map((x) => `<a class="chip" href="#u-${x.id}">${esc(x.title)}</a>`).join("")}</div>` : ""}
+    ${p.topics.map(topicCard).join("")}
+  </section>`;
+}
+function renderMain() {
+  const intro = `<section class="block" id="sec-how">
+    <div class="sec-head"><div><div class="kicker">Start here</div><h2>Python → Forward Deployed AI Engineer</h2><p>Eight phases, eight projects, two capstones. Press <b>What next</b> and do that one thing. Nothing else.</p></div></div>
+    <div class="intro">
+      <div class="tile"><h3>The daily loop</h3><ol><li>Press <b>What next →</b></li><li>Watch at most one video (1.25×)</li><li>Do the task with no AI for 25 min</li><li>Stuck? Copy the “guide me” prompt</li><li>Tick it, write one line in notes</li></ol></div>
+      <div class="tile"><h3>Rules</h3><ol><li>No AI autocomplete in Phases 0–2</li><li>Copying is allowed only if you rewrite it from memory later</li><li>Every claim about your work carries a number</li><li>News: 10 minutes a day, max</li></ol></div>
+      <div class="tile warn"><h3>Reality check</h3><p id="reality">—</p></div>
+    </div>
+  </section>`;
+  const projects = `<section class="block" id="sec-projects" style="--c:#f4b740">
+    <div class="sec-head"><div><div class="kicker">Practice</div><h2>Beginner-friendly projects</h2><p>Each one unlocks after a phase. Small, finishable, portfolio-worthy.</p></div></div>
+    ${DATA.projects.map((p) => projectCard(UNITS[p.id])).join("")}
+  </section>`;
+  const caps = `<section class="block" id="sec-capstones" style="--c:#f87171">
+    <div class="sec-head"><div><div class="kicker">Proof</div><h2>Capstones</h2><p>Two production-grade systems with discovery, evals, security, deployment and measured results. These are what you show in interviews.</p></div></div>
+    ${DATA.capstones.map((p) => projectCard(UNITS[p.id])).join("")}
+  </section>`;
+  const creators = `<section class="block" id="sec-creators">
+    <div class="sec-head"><div><div class="kicker">Free content</div><h2>Creators</h2><p>Links open a YouTube channel search, so they keep working even if a channel is renamed. Matt Wolfe and AI For Humans are for staying current, not for learning.</p></div></div>
+    <div class="grid-creators">${Object.values(CREATORS).map((c) => `<div class="creator"><b>${esc(c.name)}</b><p>${esc(c.note)}</p><a target="_blank" rel="noopener" href="${YT_CHANNEL(c.q)}">Find channel ↗</a></div>`).join("")}</div>
+  </section>`;
+  const syl = `<section class="block" id="sec-syllabus">
+    <div class="sec-head"><div><div class="kicker">Cross-check</div><h2>Krish Naik FDE & System Design syllabus → this roadmap</h2><p>Every module of the paid bootcamps maps to a free phase here.
+      <a target="_blank" rel="noopener" href="https://www.krishnaik.in/liveclass2/Forward_Deployed_Engineer?id=14">FDE bootcamp</a> ·
+      <a target="_blank" rel="noopener" href="https://www.krishnaik.in/liveclass2/Ai_System_Design_Infra?id=15">System Design bootcamp</a></p></div></div>
+    <table class="map"><thead><tr><th>Bootcamp module</th><th>Where it lives here</th></tr></thead><tbody>
+      ${DATA.syllabusMap.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}
+    </tbody></table>
+  </section>`;
+  document.getElementById("main").innerHTML = intro + DATA.phases.map(phaseSection).join("") + projects + caps + creators + syl;
+}
+function renderSide() {
+  const item = (href, title, key, color) => `<a class="item" href="${href}" style="--c:${color}">${esc(title)}<div class="meta"><span data-spct="${key}">0%</span><span data-seta="${key}"></span></div><div class="mini"><i data-sbar="${key}"></i></div></a>`;
+  document.getElementById("side").innerHTML =
+    `<h6>Guide</h6><a class="item" href="#sec-how">How to use</a>` +
+    `<h6>Phases</h6>` + DATA.phases.map((p) => item("#sec-" + p.id, p.id.toUpperCase() + " · " + p.title, p.id, p.color)).join("") +
+    `<h6>Build</h6>` + item("#sec-projects", "Projects", "projects", "#f4b740") + item("#sec-capstones", "Capstones", "capstones", "#f87171") +
+    `<h6>Reference</h6><a class="item" href="#sec-creators">Creators</a><a class="item" href="#sec-syllabus">Syllabus cross-check</a>`;
+}
+
+/* ---------- Stats ---------- */
+function groupUnits(key) {
+  if (key === "projects") return SEQ.filter((u) => u.kind === "project");
+  if (key === "capstones") return SEQ.filter((u) => u.kind === "capstone");
+  return SEQ.filter((u) => u.kind === "topic" && u.phase.id === key);
+}
+function pct(units) {
+  const tot = units.reduce((a, u) => a + u.tasks.length, 0), d = units.reduce((a, u) => a + doneCount(u), 0);
+  return tot ? Math.round((d / tot) * 100) : 0;
+}
+function refresh() {
+  const { map, total } = etas();
+  const all = SEQ.reduce((a, u) => a + u.tasks.length, 0), done = SEQ.reduce((a, u) => a + doneCount(u), 0);
+  const p = all ? Math.round((done / all) * 100) : 0;
+  document.getElementById("ov-pct").textContent = p + "%";
+  document.getElementById("ov-tasks").textContent = `${done} / ${all} tasks`;
+  document.getElementById("ov-hours").textContent = Math.round(total) + " h";
+  document.getElementById("ov-eta").textContent = total < 0.1 ? "done 🎉" : fmtDate(map[SEQ[SEQ.length - 1].id]);
+  document.getElementById("ov-bar").style.width = p + "%";
+
+  SEQ.forEach((u) => {
+    const el = document.querySelector(`[data-eta="${u.id}"]`);
+    if (el) el.textContent = doneCount(u) === u.tasks.length ? "done" : "≈ " + fmtDate(map[u.id]);
+    const r = document.querySelector(`[data-ring="${u.id}"]`);
+    if (r) r.innerHTML = ring(doneCount(u), u.tasks.length, u.phase.color);
+    const card = document.getElementById("u-" + u.id);
+    if (card) {
+      const complete = doneCount(u) === u.tasks.length;
+      card.classList.toggle("complete", complete);
+      card.classList.toggle("hide", state.hideDone && complete);
+    }
+  });
+  [...DATA.phases.map((x) => x.id), "projects", "capstones"].forEach((key) => {
+    const units = groupUnits(key), v = pct(units);
+    const last = units[units.length - 1];
+    const s = document.querySelector(`[data-spct="${key}"]`); if (s) s.textContent = v + "%";
+    const b = document.querySelector(`[data-sbar="${key}"]`); if (b) b.style.width = v + "%";
+    const se = document.querySelector(`[data-seta="${key}"]`); if (se && last) se.textContent = v === 100 ? "done" : "≈ " + fmtDate(map[last.id]);
+    const ps = document.querySelector(`[data-pstat="${key}"]`); if (ps) ps.textContent = v + "%";
+    const pe = document.querySelector(`[data-peta="${key}"]`); if (pe && last) pe.textContent = v === 100 ? "now" : fmtDate(map[last.id]);
+  });
+  const hpw = Math.max(0.5, Number(state.hpw) || 3.5);
+  const alt = hpw < 8 ? 8 : hpw + 4;
+  document.getElementById("reality").innerHTML =
+    `About <b>${Math.round(total)} hours</b> of work remain. At <b>${hpw} h/week</b> that's <b>${(total / hpw / 52).toFixed(1)} years</b>. ` +
+    `At ${alt} h/week it would be ${(total / alt / 52).toFixed(1)} years. Hours you spend on SQL, pandas or AI at BKT count; log them by ticking tasks.`;
+}
+
+/* ---------- Prompts ---------- */
+function nextTask(u) { const t = u.tasks.find((x) => !state.done[x.id]); return t ? t.text : "(all tasks done; help me review and consolidate)"; }
+function buildPrompt(kind, u) {
+  const ctx = `Context about me: AI/ML engineer (2 YOE), B.E. Mechatronics, PG Diploma in AI. I'm rebuilding Python fluency after years of leaning on AI-written code. I work as a Data Scientist at a tire manufacturer (SQL Server, SAP sales data, Power BI, OutSystems). I can give about ${state.hpw} hours/week. Goal: Forward Deployed AI Engineer.`;
+  const where = `Where I am: ${u.phase.title} → ${u.title}.`;
+  if (kind === "guide") return `You are my ruthless Forward Deployed Engineer mentor.\n\n${ctx}\n${where}\nCurrent task: ${nextTask(u)}\n\nRules:\n1. Do NOT give me the full solution. Break the task into small steps and give me one step at a time.\n2. Ask me to attempt each step first. When I paste my attempt, review it like a strict senior engineer: correctness, edge cases, naming, structure, tests.\n3. If I'm stuck, give a hint, then a smaller hint, and only then a minimal example.\n4. When the task is done, ask me 3 questions that prove I understand it, and give one enterprise angle: how this breaks at scale, under a security review, or on cost.\n5. Keep answers short. No fluff.`;
+  if (kind === "review") return `Act as a strict senior reviewer.\n\n${ctx}\n${where}\nTask: ${nextTask(u)}\n\nI'll paste my work below. Review it:\n- List issues by severity (bug, risk, style), each with the line and why it matters\n- Check edge cases and tests I missed\n- Do NOT rewrite my code unless I ask; tell me what to change\n- End with: would this pass a code review at a good company? Yes/no and the top fix.\n\nMy work:\n`;
+  return `Quiz me on "${u.title}" (${u.phase.title}).\n\n${ctx}\n\nAsk 5 questions one at a time, increasing in difficulty: 2 concept, 2 code-reading or debugging, 1 enterprise scenario. Wait for my answer each time, grade it harshly, then explain the gap. At the end, tell me whether I'm ready to tick this topic off.`;
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+}
+
+/* ---------- Interactions ---------- */
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2600); }
+
+function goNext() {
+  const u = SEQ.find((x) => doneCount(x) < x.tasks.length);
+  if (!u) { toast("Everything is done. Go get the job."); return; }
+  state.open[u.id] = true; save();
+  const card = document.getElementById("u-" + u.id);
+  card.classList.add("open"); card.classList.remove("hide");
+  document.querySelectorAll(".task.next").forEach((e) => e.classList.remove("next"));
+  const t = u.tasks.find((x) => !state.done[x.id]);
+  const tEl = document.querySelector(`[data-task="${t.id}"]`); if (tEl) tEl.classList.add("next");
+  card.scrollIntoView({ behavior: "smooth", block: "start" });
+  card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1800);
+  toast("Next: " + t.text);
+}
+
+document.addEventListener("click", (e) => {
+  const head = e.target.closest("[data-toggle]");
+  if (head) {
+    const id = head.dataset.toggle, card = document.getElementById("u-" + id);
+    card.classList.toggle("open"); state.open[id] = card.classList.contains("open"); save(); return;
+  }
+  const pb = e.target.closest("[data-prompt]");
+  if (pb) { copyText(buildPrompt(pb.dataset.prompt, UNITS[pb.dataset.uid])).then(() => toast("Prompt copied. Paste it into Claude.")); return; }
+  const act = e.target.closest("[data-act]");
+  if (act) { menu(act.dataset.act); document.getElementById("menu-pop").classList.remove("open"); return; }
+  if (e.target.id === "btn-menu") { document.getElementById("menu-pop").classList.toggle("open"); return; }
+  if (!e.target.closest(".menu")) document.getElementById("menu-pop").classList.remove("open");
+});
+document.addEventListener("change", (e) => {
+  if (e.target.dataset.tid) {
+    const id = e.target.dataset.tid; state.done[id] = e.target.checked; if (!e.target.checked) delete state.done[id];
+    e.target.closest(".task").classList.toggle("done", e.target.checked);
+    e.target.closest(".task").classList.remove("next");
+    save(); refresh();
+  }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.dataset.note) { state.notes[e.target.dataset.note] = e.target.value; clearTimeout(window._ns); window._ns = setTimeout(save, 400); }
+  if (e.target.id === "hpw") { const v = parseFloat(e.target.value); if (v > 0) { state.hpw = v; save(); refresh(); } }
+});
+document.getElementById("btn-next").addEventListener("click", goNext);
+
+function menu(act) {
+  if (act === "expand" || act === "collapse") {
+    document.querySelectorAll(".card").forEach((c) => { c.classList.toggle("open", act === "expand"); state.open[c.dataset.unit] = act === "expand"; });
+    save();
+  } else if (act === "hide-done") {
+    state.hideDone = !state.hideDone; save(); refresh();
+    toast(state.hideDone ? "Completed cards hidden" : "Completed cards shown");
+  } else if (act === "export") {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "fde-roadmap-progress-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); URL.revokeObjectURL(a.href);
+  } else if (act === "import") {
+    document.getElementById("import-file").click();
+  } else if (act === "reset") {
+    if (confirm("Reset ALL progress and notes? Export first if unsure.")) { localStorage.removeItem(LS_KEY); location.reload(); }
+  }
+}
+document.getElementById("import-file").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const s = JSON.parse(await f.text()); if (!s.done) throw 0; localStorage.setItem(LS_KEY, JSON.stringify(s)); location.reload(); }
+  catch (err) { toast("That file isn't a valid progress export."); }
+});
+
+/* ---------- Boot ---------- */
+renderSide();
+renderMain();
+document.getElementById("hpw").value = state.hpw;
+refresh();
+</script>
+</body>
+</html>
