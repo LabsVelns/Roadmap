@@ -917,6 +917,7 @@ function renderSide() {
     `<h6>Guide</h6><a class="item" href="#sec-how">How to use</a>` +
     `<h6>Phases</h6>` + DATA.phases.map((p) => item("#sec-" + p.id, p.id.toUpperCase() + " · " + p.title, p.id, p.color)).join("") +
     `<h6>Build</h6>` + item("#sec-projects", "Projects", "projects", "#f4b740") + item("#sec-capstones", "Capstones", "capstones", "#f87171") +
+    `<h6>Practice</h6><a class="item" href="#sec-dsa">Data Structures & Algorithms</a><a class="item" href="#sec-tracker">Weekly exercises & learning log</a>` +
     `<h6>Reference</h6><a class="item" href="#sec-creators">Creators</a><a class="item" href="#sec-syllabus">Syllabus cross-check</a>`;
 }
 
